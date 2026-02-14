@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY LOVE PRUTHVI❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+   
+    background: url('pp.jpeg') no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    
+}
+
+/* Dark Overlay */
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+/* Glass Card */
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+    max-width: 400px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Glowing Button */
+.surprise-btn, .music-btn {
+    background: linear-gradient(45deg, #ff4e75, #ff9a9e);
+    color: white;
+    font-size: 16px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    margin-top: 15px;
+    box-shadow: 0 0 15px #ff4e75;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px #ff4e75; }
+    to { box-shadow: 0 0 25px #ff9a9e; }
+}
+
+/* Popup */
+.popup {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    top: 0;
+    left: 0;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+}
+
+.popup-content {
+    background: white;
+    color: #ff4e75;
+    padding: 30px;
+    border-radius: 20px;
+    width: 300px;
+    text-align: center;
+    animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.8);
+    animation: float 6s linear infinite;
+    font-size: 20px;
+    z-index: 1;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Happy Valentine's Day Pruthvi #Ahoo!❤️</h1>
+    <p>To My Handsome Husband 💖</p>
+
+    <button class="surprise-btn" onclick="showSurprise()">Open My Surprise 💝</button>
+    <br>
+    <button class="music-btn" onclick="playMusic()">Play Music 🎵</button>
+</div>
+
+<!-- Popup Love Letter -->
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h2>💌 My Love Letter  💌</h2>
+        <p id="typeText"></p>
+        <button onclick="closePopup()">Close ❤️</button>
+    </div>
+</div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+    <source src="tu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Romantic Message */
+var message = "You are my today, my tomorrow, and my forever ❤️ I am so lucky to have you in my life. Happy Valentine's Day My Love 💕";
+
+/* Show Popup */
+function showSurprise() {
+    document.getElementById("popup").style.display = "flex";
+    typeWriter();
+    heartBlast();
+}
+
+/* Close Popup */
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+/* Typewriter Effect */
+function typeWriter() {
+    var i = 0;
+    var speed = 40;
+    var text = message;
+    document.getElementById("typeText").innerHTML = "";
+
+    function typing() {
+        if (i < text.length) {
+            document.getElementById("typeText").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        }
+    }
+    typing();
+}
+
+/* Heart Blast */
+function heartBlast() {
+    for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.style.position = "fixed";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = Math.random() * 100 + "vh";
+        heart.style.fontSize = "20px";
+        heart.style.animation = "float 3s linear";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 3000);
+    }
+}
+
+/* Floating Hearts Background */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+setInterval(createHeart, 500);
+
+/* Play Music */
+function playMusic() {
+    var music = document.getElementById("bgMusic");
+    music.play();
+    music.volume = 0.5;
+}
+</script>
+
+</body>
+</html>
